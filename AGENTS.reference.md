@@ -1,0 +1,24 @@
+# AGENTS.reference.md
+
+## Provenance And Decisions
+
+- Agentskill Version: `2.1.0`.
+- Evidence Schema Version: `4`.
+- Repository Revision: the first commit.
+- Configuration: default signature enabled.
+- Maintainer-Confirmed Decisions: one public repository for the files, colors, and voice of the brand; the
+  palette Dawn; the logos A, L, and B; CC BY 4.0 for the artwork, MIT for the code, and the name, the logos, and
+  the portrait reserved (2027-01-01).
+- Implementation Decisions: one package, used through a tag of this repository; tokens in the format of the Design
+  Tokens Community Group; made files are checked in.
+- Unresolved Uncertainty: none.
+
+## Evidence
+
+Agentskill scopes and evidence found the root scope only. Direct inspection covered the scripts, the tests, the
+configuration, the `Makefile`, `lefthook.yml`, and `.github/workflows`.
+
+---
+
+> Generated and maintained by [Agentskill](https://github.com/airscripts/agentskill).
+> Do not touch this file. It is automatically managed by Agentskill.
