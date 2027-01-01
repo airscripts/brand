@@ -1,0 +1,71 @@
+name: Release
+run-name: "release: ${{ github.ref_name }}"
+
+# Projects name a version, so a merge into main changes nothing for them until the next tag.
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  version:
+    name: Version
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check The Version
+        run: bash .github/scripts/version.sh "$GITHUB_REF_NAME"
+
+      - name: Find The Notes
+        run: bash .github/scripts/notes.sh "$GITHUB_REF_NAME"
+
+  check:
+    name: Check
+    needs: version
+    uses: ./.github/workflows/check.yml
+
+  release:
+    name: GitHub Release
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          persist-credentials: false
+
+      # A run that is started again finds the release that is there.
+      - name: Publish The Notes
+        run: |
+          bash .github/scripts/notes.sh "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md"
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
