@@ -1,0 +1,45 @@
+{
+  "name": "@airscripts/brand",
+  "version": "0.1.0",
+  "description": "The logos, colors, fonts, and voice of Airscript",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/airscripts/brand#readme",
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=11.15.0"
+  },
+  "files": [
+    "brand-assets",
+    "!brand-assets/scripts",
+    "!brand-assets/tests",
+    "brand-tokens/tokens.json",
+    "brand-tokens/made"
+  ],
+  "exports": {
+    "./tokens.css": "./brand-tokens/made/tokens.css",
+    "./tokens.json": "./brand-tokens/tokens.json",
+    "./tokens": {
+      "types": "./brand-tokens/made/tokens.d.ts",
+      "default": "./brand-tokens/made/tokens.js"
+    },
+    "./assets/*": "./brand-assets/*"
+  },
+  "scripts": {
+    "tokens": "node brand-tokens/scripts/make.ts",
+    "pictures": "node brand-assets/scripts/pictures.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "tsc --noEmit",
+    "test": "node --test \"brand-*/tests/*.test.ts\"",
+    "verify": "pnpm format:check && pnpm lint && pnpm test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.11",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3"
+  }
+}
