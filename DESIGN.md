@@ -108,7 +108,7 @@ Pages never use these directly. They use roles, and the night only changes what 
 | `first`, `second`, with `on` for their text | The two bands of color |
 | `action`, `label`, `lift` | A button, its text, and its hard shadow |
 
-Text stands out from its ground by 4.5 at least, and a frame by 3. The tests measure every pair. Color never
+Text stands out from its ground by 4.5 at least, and a frame by 3. The tests measure the pairs that carry something to read. Color never
 says something alone.
 
 ## Typography

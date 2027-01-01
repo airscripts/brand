@@ -1,7 +1,9 @@
 /** Makes the PNG file of every logo. Run it with `pnpm pictures` after a change of a drawing. */
-import { mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
+
+import { RECORD, recordOf } from "./record.ts";
 
 /** How wide and high each picture is, in pixels. */
 const SIZE = 1024;
@@ -32,3 +34,4 @@ for (const logo of readdirSync(LOGOS)) {
 }
 
 await browser.close();
+writeFileSync(RECORD, `${JSON.stringify(recordOf(), null, 2)}\n`);

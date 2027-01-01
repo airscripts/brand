@@ -27,4 +27,5 @@ Change a drawing, then run `pnpm pictures`.
 - **`portrait/`** is the face behind it, in the colors of dawn. It is a recolored drawing: never change it by
   hand.
 - **`cursors/`** are the arrow, with its tip at 1 1, and the hand, with its tip at 5 1.
-- **`fonts/`** are the three fonts, with the Latin letters only, and their licenses.
+- **`fonts/`** are the three fonts, with the Latin letters only, and their licenses. `fonts.css`
+  brings them into a page.

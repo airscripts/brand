@@ -9,8 +9,8 @@
 - Maintainer-Confirmed Decisions: one public repository for the files, colors, and voice of the brand; the
   palette Dawn; the logos A, L, and B; CC BY 4.0 for the artwork, MIT for the code, and the name, the logos, and
   the portrait reserved (2027-01-01).
-- Implementation Decisions: one package, used through a tag of this repository; tokens in the format of the Design
-  Tokens Community Group; made files are checked in.
+- Implementation Decisions: one package, used through a tag of this repository; tokens built like the format of the
+  Design Tokens Community Group, with short hex colors; made files are checked in.
 - Unresolved Uncertainty: none.
 
 ## Evidence

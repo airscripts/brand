@@ -28,6 +28,7 @@ pnpm add github:airscripts/brand#v0.1.0
 Then take what you need:
 
 ```css
+@import "@airscripts/brand/fonts.css";
 @import "@airscripts/brand/tokens.css";
 
 .button {

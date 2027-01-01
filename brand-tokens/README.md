@@ -1,7 +1,7 @@
 # Brand Tokens
 
-Colors, fonts, sizes, and times, from one source: [`tokens.json`](tokens.json), in the format of the
-[Design Tokens Community Group](https://www.designtokens.org/). `pnpm tokens` makes everything else of it:
+Colors, fonts, sizes, and times, from one source: [`tokens.json`](tokens.json), built like the format of the
+[Design Tokens Community Group](https://www.designtokens.org/), with each color as a short hex value. `pnpm tokens` makes everything else of it:
 
 | File | For |
 | --- | --- |

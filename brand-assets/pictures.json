@@ -1,0 +1,110 @@
+{
+  "airscript-app-icon": {
+    "drawing": "4f1b8fb953e8dc3d",
+    "picture": "0d09a292099c27ce"
+  },
+  "airscript-avatar-black": {
+    "drawing": "e7ecfd865027a0a7",
+    "picture": "c1cefa925f498ab9"
+  },
+  "airscript-avatar-day": {
+    "drawing": "1d0a76db8388f9bd",
+    "picture": "daee9f6b070a9e78"
+  },
+  "airscript-avatar-night": {
+    "drawing": "51b818e78ccc52d1",
+    "picture": "5f1644156c8dbbed"
+  },
+  "airscript-avatar-white": {
+    "drawing": "9dd0adcd32b49665",
+    "picture": "c56aeb752a5b2bdd"
+  },
+  "airscript-favicon": {
+    "drawing": "d9e1a2607dc9300c",
+    "picture": "eb73ed9352351a2b"
+  },
+  "airscript-mark-black": {
+    "drawing": "a786df6035e3edb6",
+    "picture": "519c83dd44576225"
+  },
+  "airscript-mark-white": {
+    "drawing": "f4451bd32419b195",
+    "picture": "53672665fe67ea01"
+  },
+  "airscript-mark": {
+    "drawing": "ba20e6bac08727b4",
+    "picture": "b31667157f06ff83"
+  },
+  "blog-app-icon": {
+    "drawing": "65ea29e04ded8972",
+    "picture": "dbb23c0a16244e4e"
+  },
+  "blog-avatar-black": {
+    "drawing": "d960ff534f42579b",
+    "picture": "894182c51d6d10db"
+  },
+  "blog-avatar-day": {
+    "drawing": "9f6bed31235177d1",
+    "picture": "bbc9f6ddf4b06df6"
+  },
+  "blog-avatar-night": {
+    "drawing": "85b604eee1006c0e",
+    "picture": "4fa4c8a7aa22fd7a"
+  },
+  "blog-avatar-white": {
+    "drawing": "ebe0b3ed6897699f",
+    "picture": "5deb5a934e9ab976"
+  },
+  "blog-favicon": {
+    "drawing": "a9c94493964175a5",
+    "picture": "d7b23f5f10ee0ed7"
+  },
+  "blog-mark-black": {
+    "drawing": "9e6894c4ca72e832",
+    "picture": "750d2be704013e7e"
+  },
+  "blog-mark-white": {
+    "drawing": "f336b6ff46c0176f",
+    "picture": "40acb5e9d2430396"
+  },
+  "blog-mark": {
+    "drawing": "2b982aa8fd8756d0",
+    "picture": "e83909af08354c89"
+  },
+  "links-app-icon": {
+    "drawing": "2bce02f16fe22ec2",
+    "picture": "3191d50604be3d42"
+  },
+  "links-avatar-black": {
+    "drawing": "14bca93d07dc498e",
+    "picture": "97c93e85a6a0e223"
+  },
+  "links-avatar-day": {
+    "drawing": "64c1845c5338ce5c",
+    "picture": "b0c4015a58d55dc0"
+  },
+  "links-avatar-night": {
+    "drawing": "c5b68a02b1d6119c",
+    "picture": "79a782d5ead7e604"
+  },
+  "links-avatar-white": {
+    "drawing": "2e52bf940cb96965",
+    "picture": "e094ad2c051b2e14"
+  },
+  "links-favicon": {
+    "drawing": "b7bb7a2a1bc929e6",
+    "picture": "ba5817b07e3112e0"
+  },
+  "links-mark-black": {
+    "drawing": "9f330bcba424c3e4",
+    "picture": "2f437e11f3fc0fd5"
+  },
+  "links-mark-white": {
+    "drawing": "db58cdc8ce5896f8",
+    "picture": "58b405c9b556aa57"
+  },
+  "links-mark": {
+    "drawing": "40b8614dbcf527e5",
+    "picture": "4f8af33f4b05d82b"
+  }
+}

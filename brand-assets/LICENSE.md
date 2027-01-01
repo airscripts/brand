@@ -4,7 +4,8 @@
 
 The cursors in `cursors/` are under
 [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/), and so are the drawings of
-Pyro and its land. Use them, change them, and sell what you make of them. Name Airscript and link here:
+Pyro and its land, which live in the repositories of the
+[site](https://github.com/airscripts/site) and of [Links](https://github.com/airscripts/links) until they move here. Use them, change them, and sell what you make of them. Name Airscript and link here:
 
 > Artwork by [Airscript](https://github.com/airscripts/brand), CC BY 4.0
 

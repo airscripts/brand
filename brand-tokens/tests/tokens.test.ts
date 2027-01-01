@@ -17,6 +17,29 @@ test("the made files hold the values of today", () => {
   assert.equal(read("../../DESIGN.md"), withFrontMatter(read("../../DESIGN.md")), hint);
 });
 
+/** What the rule with this SELECTOR says, without its indent. */
+function ruleOf(css: string, selector: string): string {
+  const start = css.indexOf(`${selector} {\n`);
+
+  assert.notEqual(start, -1, selector);
+
+  return css.slice(start, css.indexOf("}", start));
+}
+
+test("a page is as bright as its theme says, and without one as the system says", () => {
+  const css = toCss();
+  const [always = "", system = ""] = css.split("@media (prefers-color-scheme: dark)");
+
+  const paperOf = (rule: string) => /--paper: (#\w+);/.exec(rule)?.[1];
+
+  assert.equal(paperOf(ruleOf(always, ":root")), tokens.day.paper);
+  assert.equal(paperOf(ruleOf(always, ':root[data-theme="night"]')), tokens.night.paper);
+
+  // A page that chose the day stays bright in a dark system.
+  assert.equal(paperOf(ruleOf(system, ":root:not([data-theme])")), tokens.night.paper);
+  assert.equal(system.match(/:root/g)?.length, 1);
+});
+
 test("day and night know the same roles", () => {
   assert.deepEqual(Object.keys(tokens.night), Object.keys(tokens.day));
 });

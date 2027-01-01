@@ -4,7 +4,7 @@
   "description": "The logos, colors, fonts, and voice of Airscript",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN brand-assets/LICENSE.md",
   "homepage": "https://github.com/airscripts/brand#readme",
   "packageManager": "pnpm@11.15.1",
   "engines": {
@@ -12,6 +12,8 @@
     "pnpm": ">=11.15.0"
   },
   "files": [
+    "DESIGN.md",
+    "COPYWRITING.md",
     "brand-assets",
     "!brand-assets/scripts",
     "!brand-assets/tests",
@@ -25,6 +27,9 @@
       "types": "./brand-tokens/made/tokens.d.ts",
       "default": "./brand-tokens/made/tokens.js"
     },
+    "./DESIGN.md": "./DESIGN.md",
+    "./COPYWRITING.md": "./COPYWRITING.md",
+    "./fonts.css": "./brand-assets/fonts/fonts.css",
     "./assets/*": "./brand-assets/*"
   },
   "scripts": {
