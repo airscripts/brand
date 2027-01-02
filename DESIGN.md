@@ -146,7 +146,7 @@ Drawings are made in code, so they are sharp on every screen and weigh little:
 
 **Pyro** is a pyroraptor: pink, with yellow and violet feathers, and a dark band over the eyes. Pyro greets,
 runs, and helps, and never says something that the text does not. Each place shows another corner of the same
-land, never a copy: the volcano on the site, the bridges on Links, the camp on the blog, and the cave in the
+land, never a copy: the volcano on the site, the long-neck on Links, the lake on the blog, and the cave in the
 brand book.
 
 ## Motion

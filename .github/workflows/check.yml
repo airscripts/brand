@@ -2,13 +2,19 @@ name: Check
 
 on:
   workflow_call:
+    inputs:
+      ref:
+        description: "The commit to work on instead of the one that started the run"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
 
 jobs:
-  brand:
-    name: Brand
+  files:
+    name: Files
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -17,6 +23,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
         with:
+          ref: ${{ inputs.ref }}
           persist-credentials: false
 
       - name: Install pnpm
@@ -31,6 +38,7 @@ jobs:
         with:
           node-version: "24"
           cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
@@ -42,4 +50,33 @@ jobs:
         run: pnpm lint
 
       - name: Run Tests
+        run: pnpm test
+
+  book:
+    name: Book
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: brand-web
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+        with:
+          ref: ${{ inputs.ref }}
+          persist-credentials: false
+
+      - name: Set Up The Project
+        uses: ./.github/actions/setup
+
+      - name: Check Formatting
+        run: pnpm format:check
+
+      - name: Lint And Check Types
+        run: pnpm lint
+
+      - name: Run Unit Tests
         run: pnpm test

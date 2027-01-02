@@ -1,0 +1,222 @@
+---
+import { createHash } from "node:crypto";
+import type { ImageMetadata } from "astro";
+
+import Flair from "../components/Flair.astro";
+import { FONTS, POSES, SCENES, USES, VOICE } from "../data/book";
+import { contrastOf, DAWN, PAIRS, sampleStyles } from "../data/colors";
+import { LOGOS, markOf } from "../data/logos";
+import { site } from "../data/site";
+import Base from "../layouts/Base.astro";
+
+const WORDS = "Hey there!";
+
+/** The kinds of a logo for other grounds, which stand below the one in all its colors. */
+const KINDS = ["avatar-day", "avatar-night", "avatar-white", "avatar-black"];
+
+const kinds = import.meta.glob<string>("../../../brand-assets/logo/*/svg/*-avatar-*.svg", {
+  eager: true,
+  import: "default",
+  query: "?url",
+});
+
+const scenes = import.meta.glob<{ default: ImageMetadata }>("../assets/scene-*.png", {
+  eager: true,
+});
+
+const facts = {
+  "@type": "WebSite",
+  name: `${site.title} ${site.name}`,
+  description: site.description,
+  url: Astro.site!.href,
+  author: { "@type": "Person", alternateName: site.title, url: site.home },
+};
+
+// The policy of the page allows only styles whose hash it knows.
+Astro.csp?.insertStyleHash(`sha256-${createHash("sha256").update(sampleStyles).digest("base64")}`);
+---
+
+<Base facts={facts}>
+  <style is:inline set:html={sampleStyles} />
+
+  <div class="cave">
+    <canvas class="landscape" aria-hidden="true"></canvas>
+    <button class="pyro" type="button" aria-label="Say Hello To Pyro" hidden></button>
+
+    <div class="wrap">
+      <h1>The Brand Book</h1>
+      <p>Everything that makes Airscript look and sound like Airscript.</p>
+    </div>
+  </div>
+
+  <section class="dyes" aria-label="Colors">
+    {DAWN.map(({ id, name, value }) => (
+      <button type="button" data-sample={id} data-color={value}>
+        <b>{name}</b>
+        <code>{value}</code>
+      </button>
+    ))}
+  </section>
+
+  <div class="wrap book">
+    <section id="logo">
+      <h2>Logo</h2>
+      <p>
+        One feather in the colors of dawn: the A for the site, and a thing for every other place.
+      </p>
+      <ul class="four">
+        {LOGOS.map(({ name, file, place }) => (
+          <li class="plume">
+            <img src={markOf(file)} alt={`The logo of ${name}`} width="160" height="160" />
+            <div class="forms" aria-hidden="true">
+              {KINDS.map((kind) => (
+                <img
+                  src={kinds[`../../../brand-assets/logo/${file}/svg/${file}-${kind}.svg`]}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <h3>{name}</h3>
+            <p>{place}</p>
+            <a href={markOf(file)} download={`${file}-mark.svg`}>
+              Download SVG <span class="hide">Of {name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="contrast">
+      <h2>Day And Night</h2>
+      <p>Each color has a job, and the night only changes what does it. Text needs 4.5 at least.</p>
+      <ul class="four">
+        {PAIRS.map(({ id, name, ...pair }) => (
+          <li class="pair">
+            {(["day", "night"] as const).map((light) => (
+              <span data-sample={`${id}-${light}`}>
+                <b>Aa</b>
+                {contrastOf(...pair[light]).toFixed(1)}
+              </span>
+            ))}
+            <h3>{name}</h3>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="type">
+      <h2>Type</h2>
+      <label class="try">
+        <span>Try Your Own Words</span>
+        <input id="words" type="text" placeholder={WORDS} maxlength="24" autocomplete="off" />
+      </label>
+      <ul class="three">
+        {FONTS.map(({ name, role, from, style }) => (
+          <li class="font">
+            <p class={`sample ${style}`} data-words>
+              {WORDS}
+            </p>
+            <h3>{name}</h3>
+            <p>
+              {role}, {from}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="pyro">
+      <h2>Pyro</h2>
+      <p>A pink pyroraptor with yellow and violet feathers. Drawn in code, pixel by pixel.</p>
+      <ul class="three poses">
+        {POSES.map((pose) => (
+          <li class="pose">
+            <canvas data-pose={pose} width="132" height="76" aria-hidden="true"></canvas>
+            <h3>{pose}</h3>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="scenes">
+      <h2>One World, Many Places</h2>
+      <p>Each site shows another corner of the same land.</p>
+      <ul class="three">
+        {SCENES.map(({ name, place, file }) => (
+          <li class="scene">
+            <img
+              src={scenes[`../assets/scene-${file}.png`]!.default.src}
+              alt=""
+              width="238"
+              height="134"
+              loading="lazy"
+            />
+            <h3>{name}</h3>
+            <p>{place}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="voice">
+      <h2>Voice</h2>
+      <p>Short sentences, everyday words, and now and then a smile.</p>
+      <ul class="two">
+        {VOICE.map(({ write, not }) => (
+          <li class="saying">
+            <p>{write}</p>
+            <p>
+              <span>Not</span> <s>{not}</s>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="parts">
+      <h2>Parts</h2>
+      <p>Square corners, hard shadows, and lines of three pixels.</p>
+      <ul class="three">
+        <li class="part">
+          <button class="button" type="button">
+            Press Me
+          </button>
+          <h3>Button</h3>
+        </li>
+        <li class="part">
+          <Flair />
+          <h3>Flair</h3>
+        </li>
+        <li class="part">
+          <span class="bubble">Whoa.</span>
+          <h3>Speech</h3>
+        </li>
+      </ul>
+    </section>
+
+    <section id="use">
+      <h2>Use It</h2>
+      <ul class="three">
+        {USES.map(({ name, text }) => (
+          <li class="use">
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { startBook } from "../scripts/book";
+  import { startCave } from "../scripts/cave";
+  import { startPoses } from "../scripts/poses";
+
+  startCave();
+  startPoses();
+  startBook();
+</script>

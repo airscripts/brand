@@ -1,0 +1,61 @@
+---
+import { PARTS } from "../data/book";
+import ThemeSwitch from "./ThemeSwitch.astro";
+---
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Airscript Brand">
+      ~/airscript/brand
+    </a>
+
+    <nav class="ways" aria-label="Brand Book">
+      {PARTS.map(({ name, id }) => (
+        <a href={`/#${id}`}>{name}</a>
+      ))}
+    </nav>
+
+    <ThemeSwitch />
+
+    <button
+      class="burger"
+      id="burger"
+      type="button"
+      aria-label="Menu"
+      aria-haspopup="dialog"
+      aria-controls="menu"
+    >
+      <i></i>
+      <i></i>
+      <i></i>
+    </button>
+  </div>
+</header>
+
+<dialog id="menu" class="menu" aria-label="Menu">
+  <button class="close" id="close" type="button" aria-label="Close Menu">
+    <i></i>
+    <i></i>
+  </button>
+
+  <nav aria-label="Menu">
+    <ul>
+      {PARTS.map(({ name, id, sign }) => (
+        <li>
+          <a href={`/#${id}`}>
+            <canvas data-sign={sign} width="48" height="48" aria-hidden="true"></canvas>
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</dialog>
+
+<script>
+  import { startMenu } from "../scripts/menu";
+  import { startTheme } from "../scripts/theme";
+
+  startMenu();
+  startTheme();
+</script>

@@ -1,0 +1,12 @@
+---
+/** A link to another site. It opens in a new tab, so the visitor keeps the place here. */
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a href={href} target="_blank" rel="noopener" aria-describedby="away">
+  <slot />
+</a>

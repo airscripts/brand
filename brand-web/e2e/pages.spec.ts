@@ -1,0 +1,135 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, type Page, test } from "@playwright/test";
+
+const PAGES = ["/", "/offline/", "/not-here/"];
+const WIDTHS = [320, 390, 768, 1024, 1440, 2560];
+
+for (const path of PAGES) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`${path} has no WCAG 2.2 AA violations in ${theme}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+      await page.goto(path);
+
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+
+      expect(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)])).toEqual(
+        [],
+      );
+    });
+  }
+
+  test(`${path} never scrolls sideways`, async ({ page }) => {
+    await page.goto(path);
+
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 900 });
+
+      const overflow = await page.evaluate(() => {
+        return document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      });
+
+      expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
+    }
+  });
+}
+
+test("a page below 320 pixels scrolls and is not squeezed", async ({ page }) => {
+  await page.setViewportSize({ width: 280, height: 640 });
+  await page.goto("/");
+
+  const box = await page.locator("body").boundingBox();
+
+  expect(box?.width).toBe(320);
+});
+
+/** The different sizes of the boxes that SELECTOR finds. */
+const sizesOf = (page: Page, selector: string) =>
+  page.locator(selector).evaluateAll((boxes) => [
+    ...new Set(
+      boxes.map((box) => {
+        const { width, height } = box.getBoundingClientRect();
+
+        return `${Math.round(width)}x${Math.round(height)}`;
+      }),
+    ),
+  ]);
+
+test("boxes of one kind share one size, whatever they hold", async ({ page }) => {
+  await page.goto("/");
+
+  for (const width of [320, 360, 390, 640, 800, 1024, 1440, 2560]) {
+    await page.setViewportSize({ width, height: 900 });
+
+    for (const box of [
+      ".dyes button",
+      ".plume",
+      ".pair",
+      ".font",
+      ".pose",
+      ".scene",
+      ".saying",
+      ".part",
+      ".use",
+    ]) {
+      expect(await sizesOf(page, box), `${box} at ${width}px`).toHaveLength(1);
+    }
+  }
+});
+
+test("every control is large enough for a finger", async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+
+    const small = await page
+      .locator("main :is(a, button, input):visible, .bar :is(a, button):visible, .footer a")
+      .evaluateAll((controls) =>
+        controls
+          .filter((control) => {
+            const { width, height } = control.getBoundingClientRect();
+
+            return height < 44 || (width < 44 && control.closest("p") === null);
+          })
+          .map((control) => control.textContent?.trim() || control.id || control.className),
+      );
+
+    expect(small, path).toEqual([]);
+  }
+});
+
+test("the theme follows the system until the visitor chooses, and then stays", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+
+  const root = page.locator("html");
+
+  await expect(root).toHaveAttribute("data-theme", "night");
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await expect(root).toHaveAttribute("data-theme", "day");
+
+  await page.getByRole("button", { name: "Switch To Night" }).click();
+  await expect(root).toHaveAttribute("data-theme", "night");
+
+  await page.goto("/offline/");
+  await expect(root).toHaveAttribute("data-theme", "night");
+  await expect(page.getByRole("button", { name: "Switch To Day" })).toBeVisible();
+});
+
+test("the browser blocks nothing that the pages need", async ({ page }) => {
+  const problems: string[] = [];
+
+  page.on("pageerror", ({ message }) => problems.push(message));
+
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page.locator("button.pyro")).toBeVisible();
+
+  const sun = page.locator('[data-sample="sun"]');
+
+  await expect(sun).toHaveCSS("background-color", "rgb(255, 212, 71)");
+  expect(problems).toEqual([]);
+});
