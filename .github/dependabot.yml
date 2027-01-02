@@ -1,0 +1,39 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+
+    schedule:
+      interval: monthly
+
+    assignees: [airscripts]
+
+    # A release that was tampered with is usually found within days. Security updates do not wait.
+    cooldown:
+      default-days: 5
+
+    commit-message:
+      prefix: chore
+
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+
+    schedule:
+      interval: monthly
+
+    assignees: [airscripts]
+
+    cooldown:
+      default-days: 5
+
+    commit-message:
+      prefix: ci
+
+    groups:
+      actions:
+        patterns: ["*"]
