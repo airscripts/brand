@@ -29,3 +29,5 @@ Change a drawing, then run `pnpm pictures`.
 - **`cursors/`** are the arrow, with its tip at 1 1, and the hand, with its tip at 5 1.
 - **`fonts/`** are the three fonts, with the Latin letters only, and their licenses. `fonts.css`
   brings them into a page.
+- **`cover/`** is the picture at the top of the repository, 1280 by 640 pixels, and the one that GitHub shows beside
+  a link.
