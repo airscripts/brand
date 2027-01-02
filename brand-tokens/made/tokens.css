@@ -30,10 +30,10 @@
 
   --font-pixel: "Jersey 10", ui-monospace, monospace;
   --font-text: "Space Grotesk", system-ui, sans-serif;
-  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --size-body: 1.125rem;
-  --size-label: 0.9375rem;
+  --size-label: 1rem;
   --size-title: 1.5rem;
   --size-control: 2.75rem;
   --size-bar: 3.75rem;

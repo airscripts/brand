@@ -69,7 +69,7 @@ test("the cursors are drawings of the brand, and nothing else", () => {
 });
 
 test("each font comes with its license", () => {
-  for (const font of ["jersey-10", "space-grotesk", "martian-mono"]) {
+  for (const font of ["jersey-10", "space-grotesk", "jetbrains-mono"]) {
     assert.match(readFileSync(at(`fonts/${font}-LICENSE`), "utf8"), /SIL Open Font License/);
   }
 

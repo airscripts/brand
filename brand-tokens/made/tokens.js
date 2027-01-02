@@ -48,11 +48,11 @@ export const tokens = {
   "font": {
     "pixel": "\"Jersey 10\", ui-monospace, monospace",
     "text": "\"Space Grotesk\", system-ui, sans-serif",
-    "mono": "\"Martian Mono\", ui-monospace, monospace"
+    "mono": "\"JetBrains Mono\", ui-monospace, monospace"
   },
   "size": {
     "body": "1.125rem",
-    "label": "0.9375rem",
+    "label": "1rem",
     "title": "1.5rem",
     "control": "2.75rem",
     "bar": "3.75rem",

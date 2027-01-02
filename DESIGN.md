@@ -50,8 +50,8 @@ typography:
     fontFamily: Space Grotesk
     fontSize: 1.125rem
   label:
-    fontFamily: Martian Mono
-    fontSize: 0.9375rem
+    fontFamily: JetBrains Mono
+    fontSize: 1rem
 rounded:
   none: 0px
 spacing:
@@ -115,7 +115,8 @@ says something alone.
 
 - **Jersey 10** for titles only, and from 1.5 rem up, because its pixels blur when they are small.
 - **Space Grotesk** for everything one reads.
-- **Martian Mono** for labels, buttons, dates, and code.
+- **JetBrains Mono** for labels, buttons, dates, and code. In code, its joined signs are off, because two hyphens
+  drawn as one dash cannot be read as what to type.
 
 The fonts come from the same server as the page, so no other one hears of a visitor.
 
