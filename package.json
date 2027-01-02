@@ -1,6 +1,6 @@
 {
   "name": "@airscripts/brand",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "The logos, colors, fonts, and voice of Airscript",
   "private": true,
   "type": "module",
