@@ -4,8 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/Code-MIT-ffcb4f)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Artwork-CC%20BY%204.0-ff9a5c)](brand-assets/LICENSE.md)
 
+![Brand: Pyro paints the logo of Airscript on the wall of a cave](brand-assets/cover/brand-cover.png)
+
 How Airscript looks and sounds: the logos, the colors of dawn, the fonts, and the words. My
-[site](https://www.airscript.it) and my [links](https://links.airscript.it) are made of it.
+[site](https://www.airscript.it), my [blog](https://blog.airscript.it), and my [links](https://links.airscript.it)
+are made of it.
 
 ## Find Your Way
 

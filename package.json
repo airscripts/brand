@@ -15,6 +15,7 @@
     "DESIGN.md",
     "COPYWRITING.md",
     "brand-assets",
+    "!brand-assets/cover",
     "!brand-assets/scripts",
     "!brand-assets/tests",
     "brand-tokens/tokens.json",
