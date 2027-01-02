@@ -6,6 +6,13 @@ All notable changes to the brand are documented here using
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-02
+
+### Added
+
+- The brand book at brand.airscript.it, where Pyro paints the logos in a cave. It shows the files and values of this
+  repository, gives out logos and colors, and can be installed and read offline.
+
 ## [1.0.0] - 2027-01-02
 
 ### Added
@@ -15,5 +22,6 @@ All notable changes to the brand are documented here using
 - The palette Dawn, with roles for day and night, fonts, sizes, and times, for CSS and for scripts.
 - How things look and move, and how they speak.
 
-[Unreleased]: https://github.com/airscripts/brand/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/airscripts/brand/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/airscripts/brand/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/airscripts/brand/releases/tag/v1.0.0

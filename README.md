@@ -8,7 +8,7 @@
 
 How Airscript looks and sounds: the logos, the colors of dawn, the fonts, and the words. My
 [site](https://www.airscript.it), my [blog](https://blog.airscript.it), and my [links](https://links.airscript.it)
-are made of it.
+are made of it. **[brand.airscript.it](https://brand.airscript.it)** shows all of it.
 
 ## Find Your Way
 
@@ -18,6 +18,7 @@ are made of it.
 | [`COPYWRITING.md`](COPYWRITING.md) | How they speak |
 | [`brand-assets/`](brand-assets/README.md) | Logos, portrait, cursors, and fonts |
 | [`brand-tokens/`](brand-tokens/README.md) | Colors, fonts, sizes, and times as values |
+| [`brand-web/`](brand-web/README.md) | The brand book, which is made of the rest |
 | [`brand-handbook/`](brand-handbook/README.md) | How to change it, check it, and release it |
 
 ## Use It
@@ -25,7 +26,7 @@ are made of it.
 Add a version to a project:
 
 ```bash
-pnpm add github:airscripts/brand#v1.0.0
+pnpm add github:airscripts/brand#v1.1.0
 ```
 
 Then take what you need:

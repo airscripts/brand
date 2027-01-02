@@ -16,7 +16,7 @@
 ## Evidence
 
 Agentskill scopes and evidence found the root scope only. Direct inspection covered the scripts, the tests, the
-configuration, the `Makefile`, `lefthook.yml`, and `.github/workflows`.
+configuration, the `Makefile`, `lefthook.yml`, `.github/workflows`, and the scripts and tests of `brand-web/`.
 
 ---
 

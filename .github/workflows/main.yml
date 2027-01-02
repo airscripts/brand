@@ -24,3 +24,12 @@ jobs:
   check:
     name: Check
     uses: ./.github/workflows/check.yml
+
+  build:
+    name: Build
+    uses: ./.github/workflows/build.yml
+
+  test:
+    name: Test
+    needs: build
+    uses: ./.github/workflows/test.yml

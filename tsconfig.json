@@ -11,5 +11,5 @@
     "types": ["node"],
     "lib": ["es2024", "dom"]
   },
-  "include": ["brand-*/scripts", "brand-*/tests"]
+  "include": ["brand-assets", "brand-tokens"]
 }

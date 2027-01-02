@@ -2,3 +2,4 @@
 
 precommit:
 	pnpm verify
+	cd brand-web && pnpm verify

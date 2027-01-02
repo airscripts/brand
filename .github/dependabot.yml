@@ -20,8 +20,27 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
 
+  - package-ecosystem: npm
+    directory: "/brand-web"
+
+    schedule:
+      interval: weekly
+
+    assignees: [airscripts]
+
+    # A release that was tampered with is usually found within days. Security updates do not wait.
+    cooldown:
+      default-days: 5
+
+    commit-message:
+      prefix: chore
+
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
   - package-ecosystem: github-actions
-    directory: "/"
+    directories: ["/", "/.github/actions/*"]
 
     schedule:
       interval: monthly
