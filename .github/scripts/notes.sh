@@ -2,7 +2,7 @@
 # Prints the notes of a version for its release on GitHub, taken from CHANGELOG.md.
 set -euo pipefail
 
-version="${1:?Name a version, such as v0.1.0.}"
+version="${1:?Name a version, such as v1.0.0.}"
 version="${version#v}"
 changelog="${2:-CHANGELOG.md}"
 

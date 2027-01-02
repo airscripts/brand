@@ -2,7 +2,7 @@
 # Stops a release whose tag is not on main, or differs from the version in package.json.
 set -euo pipefail
 
-wanted="${1:?Name a version, such as v0.1.0.}"
+wanted="${1:?Name a version, such as v1.0.0.}"
 main="${2:-origin/main}"
 
 fail() {

@@ -22,7 +22,7 @@ How Airscript looks and sounds: the logos, the colors of dawn, the fonts, and th
 Add a version to a project:
 
 ```bash
-pnpm add github:airscripts/brand#v0.1.0
+pnpm add github:airscripts/brand#v1.0.0
 ```
 
 Then take what you need:
