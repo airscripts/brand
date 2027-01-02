@@ -8,7 +8,7 @@ All notable changes to the brand are documented here using
 
 ### Added
 
-- The logos of Airscript, Links, and the blog, each in nine kinds, as drawings and as pictures.
+- The logos of Airscript, Links, the blog, and the brand, each in nine kinds, as drawings and as pictures.
 - The portrait, the cursors, and the three fonts with their licenses.
 - The palette Dawn, with roles for day and night, fonts, sizes, and times, for CSS and for scripts.
 - How things look and move, and how they speak.

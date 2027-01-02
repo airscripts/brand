@@ -5,8 +5,8 @@ Every picture that says Airscript. [DESIGN.md](../DESIGN.md#logo) says how to us
 
 ## Logos
 
-`logo/` has a folder for each: `airscript` is the A, `links` the L, and `blog` the B. `svg/` holds the drawings,
-and `png/` pictures of 1,024 pixels.
+`logo/` has a folder for each: `airscript` is the A, `links` the chain, `blog` the book, and `brand` the brush.
+`svg/` holds the drawings, and `png/` pictures of 1,024 pixels.
 
 | File | Use It For |
 | --- | --- |

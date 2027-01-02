@@ -76,20 +76,22 @@ professional: the words are short, the boxes line up, and nothing moves that get
 ## Logo
 
 **The Plume** is one upright feather in the colors of dawn, from yellow at the tip to violet at the foot, with
-cuts in its rim as a real feather has them. It is cut into a letter for each place:
+cuts in its rim as a real feather has them. Airscript itself is its A. Every other place has a thing that says what
+one finds there, made of the same feather:
 
 | Logo | Stands For |
 | --- | --- |
-| A | Airscript, the person and the site |
-| L | Links |
-| B | The blog |
+| The A | Airscript, the person and the site |
+| The chain | Links |
+| The book | The blog |
+| The brush | The brand |
 
 - Leave free space around it, a quarter of its height at least.
 - On a picture it stands on a tile of ink, never on the sky.
 - Where only one color is possible, use the black or the white one, and never another color.
 - Do not turn it, stretch it, or add an outline or a shadow.
 - At 32 pixels and less use the favicon, which has fewer cuts.
-- A new letter keeps the feather: one upright, the same seven bands, the same cuts, and no seams.
+- A new one is a thing, not a letter, and keeps the feather: the same seven bands, the same cuts, and no seams.
 
 [brand-assets/](brand-assets/README.md) lists every file.
 
