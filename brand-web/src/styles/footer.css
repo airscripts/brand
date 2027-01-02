@@ -54,8 +54,3 @@
     max-width: 34rem;
   }
 }
-
-/* The line of the footer is in the font of the text, whatever a page does with its own facts. */
-.footer .facts {
-  font: inherit;
-}

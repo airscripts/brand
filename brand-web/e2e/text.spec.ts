@@ -67,7 +67,17 @@ test("boxes of one kind share one size at 200 percent", async ({ page }) => {
   for (const size of SIZES) {
     await page.setViewportSize(size);
 
-    for (const box of [".dyes button", ".plume", ".pair", ".font", ".pose", ".scene", ".use"]) {
+    for (const box of [
+      ".dyes button",
+      ".plume",
+      ".pair",
+      ".font",
+      ".pose",
+      ".scene",
+      ".saying",
+      ".part",
+      ".use",
+    ]) {
       const sizes = await page.locator(box).evaluateAll((boxes) => [
         ...new Set(
           boxes.map((one) => {

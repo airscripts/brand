@@ -9,6 +9,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4175",
     trace: "on-first-retry",
+    launchOptions: { executablePath: process.env.CHROME_PATH },
     // What is saved in the browser would answer instead of what a test wants to see.
     serviceWorkers: "block",
   },

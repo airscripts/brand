@@ -12,9 +12,6 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [sitemap({ filter: (page) => !page.endsWith("/offline/") }), offline()],
 
-  // The next page is fetched while the pointer moves towards its link.
-  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-
   // Self-hosted, with fallback faces of the same size, so text never moves when a font arrives.
   fonts: [
     {

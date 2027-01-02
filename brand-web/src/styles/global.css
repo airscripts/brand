@@ -254,10 +254,6 @@ main {
   color: var(--sun);
 }
 
-.bar .ways a[aria-current] {
-  box-shadow: inset 0 -4px 0 var(--pyro);
-}
-
 .logo::after {
   content: "_";
   animation: blink 1.1s steps(1) infinite;

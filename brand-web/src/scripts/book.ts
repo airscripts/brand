@@ -8,7 +8,16 @@ export function startBook() {
 
     swatch.addEventListener("click", async () => {
       document.dispatchEvent(new CustomEvent("dye", { detail: value }));
-      await copyText(value);
+
+      try {
+        await copyText(value);
+      } catch {
+        // The browser refuses, so the value is chosen for whoever copies it by hand.
+        getSelection()?.selectAllChildren(code);
+
+        return;
+      }
+
       code.textContent = "Copied";
       setTimeout(() => (code.textContent = value), 1400);
     });

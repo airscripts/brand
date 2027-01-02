@@ -44,4 +44,5 @@ run fails and no release appears on GitHub.
 
 ## Go Back
 
-Run the Release workflow by hand with the version before. Then fix the mistake on `main` and tag a new version.
+Run the Release workflow by hand with the version before, which can be 1.1.0 at the earliest, the first one with a
+book. Then fix the mistake on `main` and tag a new version.

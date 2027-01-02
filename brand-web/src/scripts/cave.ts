@@ -23,6 +23,9 @@ const FILLS = 0.94;
 /** The seconds that Pyro is glad when somebody touches it. */
 const GLAD = 1;
 
+/** How long to wait, in milliseconds, before Pyro takes the next logo in place of one that did not load. */
+const AGAIN = 3000;
+
 /** How far the tail reaches from the middle of the slab, in units of the stage, and the room behind it. */
 const REACHES = 175;
 /** How high its tail stands, in the same units. */
@@ -48,6 +51,9 @@ export function startCave() {
   const prints: Print[] = [];
 
   let wall: HTMLCanvasElement | undefined;
+  let place: ReturnType<typeof placeNow> | undefined;
+  let isMeasured = false;
+  let isSeen = true;
   let chosen = 0;
   let cells: readonly Cell[] | undefined;
   let glad = 0;
@@ -96,47 +102,75 @@ export function startCave() {
     return Math.min((view.height * 0.56) / 66, (view.width * 0.34) / 104, Math.max(beside, below));
   };
 
-  const slabNow = () => {
+  /** Where everything stands beside the words, as they are now. */
+  const placeNow = () => {
     const scale = scaleNow();
 
     return {
-      x: Math.round(view.width * (view.narrow ? 0.8 : 0.87)),
-      y: Math.round(view.ground - HIGH * scale),
-      size: Math.round(SLAB * scale),
+      scale,
+      words: wordsNow(),
+      slab: {
+        x: Math.round(view.width * (view.narrow ? 0.8 : 0.87)),
+        y: Math.round(view.ground - HIGH * scale),
+        size: Math.round(SLAB * scale),
+      },
     };
   };
 
   /** Reads the logo with the number INDEX, and lets Pyro begin once it is there. */
   const begin = async (index: number, arrives = false) => {
+    const { slab, scale } = place!;
+    const size = Math.round(slab.size * FILLS);
+
     chosen = index;
     cells = undefined;
 
-    const size = Math.round(slabNow().size * FILLS);
-    const read = await readLogo(markOf(LOGOS[index]!.file), size);
-
     // Meanwhile the window may have another size, and then another call reads it again.
-    if (chosen !== index || size !== Math.round(slabNow().size * FILLS)) return;
+    const isLate = () => chosen !== index || place!.slab !== slab;
 
-    cells = read;
+    try {
+      const read = await readLogo(markOf(LOGOS[index]!.file), size);
+
+      if (isLate()) return;
+
+      cells = read;
+    } catch {
+      setTimeout(() => {
+        if (!isLate()) void begin((index + 1) % LOGOS.length, true);
+      }, AGAIN);
+
+      return;
+    }
+
     mural.clear(size);
-    painter.begin(planStrokes(cells, scaleNow(), HIGH));
+    painter.begin(planStrokes(cells, scale, HIGH));
     if (arrives) painter.arrive();
+    showStill();
   };
 
   const draw = ({ time, step, still }: Frame) => {
-    const night = currentTheme() === "night" ? 1 : 0;
-    const resized = resize();
+    if (!isSeen) return;
 
-    if (resized || night !== view.night || !wall) {
-      view.night = night;
-      wall = paintCave(view, slabNow(), view.ground, wordsNow());
+    const night = currentTheme() === "night" ? 1 : 0;
+    let hasMoved = false;
+
+    if (resize() || !isMeasured || !place) {
+      const next = placeNow();
+
+      isMeasured = true;
+      hasMoved = JSON.stringify(next) !== JSON.stringify(place);
+      if (hasMoved) place = next;
     }
 
-    if (resized) void begin(chosen, true).then(showStill);
-
-    const scale = scaleNow();
-    const slab = slabNow();
+    const { scale, slab, words: free } = place!;
     const { context } = view;
+
+    if (hasMoved || night !== view.night || !wall) {
+      view.night = night;
+      wall = paintCave(view, slab, view.ground, free);
+    }
+
+    if (hasMoved) void begin(chosen, true);
 
     glad = Math.max(0, glad - step);
 
@@ -231,12 +265,28 @@ export function startCave() {
 
   onThemeChange(showStill);
 
+  /** The words may have another size from now on, as when their font arrives. */
+  const measure = () => {
+    isMeasured = false;
+    showStill();
+  };
+
+  const sizes = new ResizeObserver(measure);
+
+  for (const line of [hero.querySelector("h1")!, words]) sizes.observe(line);
+  void document.fonts.ready.then(measure);
+
+  new IntersectionObserver(([entry]) => {
+    isSeen = entry!.isIntersecting;
+    if (isSeen) showStill();
+  }).observe(hero);
+
   button.addEventListener("click", () => {
     glad = GLAD;
   });
 
   document.addEventListener("dye", ({ detail: color }: CustomEvent<string>) => {
-    const slab = slabNow();
+    const { slab } = place!;
     const size = TILE * view.unit;
     const at = prints.length;
     const left = view.narrow ? 0.1 : 0.5;
